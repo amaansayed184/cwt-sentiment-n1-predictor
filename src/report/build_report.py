@@ -140,7 +140,7 @@ def ranking_table(cards: list[dict]) -> str:
     </table>"""
 
 
-def sentiment_heatmap(sent_bars: pd.DataFrame, tickers: list[str]) -> str:
+def sentiment_heatmap(sent_bars: pd.DataFrame, tickers: list[str], first: bool = True) -> str:
     """Mean weighted sentiment per ticker per calendar day (UTC)."""
     if sent_bars.empty:
         return "<p class='note'>No sentiment data to plot.</p>"
@@ -159,7 +159,9 @@ def sentiment_heatmap(sent_bars: pd.DataFrame, tickers: list[str]) -> str:
     ))
     fig.update_layout(title="Sentiment by day (engagement-weighted, blank = no posts)",
                       height=110 + 42 * len(pivot.index))
-    return _fig_html(fig)
+    # This is the first chart on the page, so it embeds plotly.js: the report then
+    # works when opened by double-click, with no internet and no local server.
+    return _fig_html(fig, first=first)
 
 
 def mentions_chart(sent_bars: pd.DataFrame, tickers: list[str]) -> str:
@@ -195,28 +197,39 @@ def price_with_levels(bars_h: pd.DataFrame, sent_bars: pd.DataFrame, card: dict)
         hovertemplate="%{x|%m-%d %H:%M}<br>close %{y:,.2f}<extra></extra>",
     ), secondary_y=False)
 
+    # Lines only, no on-chart labels: two nearby levels overlap their text and the
+    # right-hand sentiment axis leaves no clean space. The nearest levels are in
+    # the title, and every level is listed in the ranking table.
     for level in card.get("resistance") or []:
         fig.add_hline(y=level, line=dict(color=COLORS["bearish"], width=1, dash="dash"),
-                      annotation_text=f"R {level:,.2f}", annotation_position="right",
-                      annotation_font_size=10, secondary_y=False)
+                      secondary_y=False)
     for level in card.get("support") or []:
         fig.add_hline(y=level, line=dict(color=COLORS["bullish"], width=1, dash="dash"),
-                      annotation_text=f"S {level:,.2f}", annotation_position="right",
-                      annotation_font_size=10, secondary_y=False)
+                      secondary_y=False)
 
     if not s.empty:
-        fig.add_trace(go.Bar(
+        # A line reads much better than bars when values hover near zero.
+        fig.add_trace(go.Scatter(
             x=s["bar_start_utc"], y=s["weighted_sentiment"], name="sentiment",
-            marker_color=[COLORS["bullish"] if v >= 0 else COLORS["bearish"]
-                          for v in s["weighted_sentiment"]],
-            opacity=0.45, hovertemplate="sentiment %{y:.3f}<extra></extra>",
+            mode="lines+markers",
+            line=dict(color=COLORS["accent"], width=1.5),
+            marker=dict(size=5, color=COLORS["accent"]),
+            opacity=0.75, hovertemplate="sentiment %{y:.3f}<extra></extra>",
         ), secondary_y=True)
 
     fig.update_yaxes(title_text=f"price ({card['currency']})", secondary_y=False)
-    fig.update_yaxes(title_text="sentiment", range=[-1, 1], secondary_y=True, showgrid=False)
+    # Sentiment rarely reaches +/-1 over a 10-day window; a tight range keeps the
+    # overlay readable instead of squashing it against the zero line.
+    lo = min(-0.25, float(s["weighted_sentiment"].min()) - 0.1) if not s.empty else -1
+    hi = max(0.25, float(s["weighted_sentiment"].max()) + 0.1) if not s.empty else 1
+    fig.update_yaxes(title_text="sentiment", range=[lo, hi], secondary_y=True,
+                     showgrid=False)
+    support_txt = f"{card['support'][0]:,.2f}" if card.get("support") else "–"
+    resistance_txt = f"{card['resistance'][0]:,.2f}" if card.get("resistance") else "–"
     fig.update_layout(
-        title=f"{escape(card['code'])} {escape(card['name'])} — price, levels, sentiment",
-        height=330, showlegend=False, bargap=0.1,
+        title=(f"{escape(card['code'])} {escape(card['name'])} — nearest support "
+               f"{support_txt} (green) · resistance {resistance_txt} (red) · sentiment (blue)"),
+        height=330, showlegend=False, margin=dict(l=60, r=70, t=50, b=40),
     )
     return _fig_html(fig)
 
