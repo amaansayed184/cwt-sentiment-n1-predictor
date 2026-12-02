@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Sentiment → n+1 price · report index</title><style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin:0; background:#f8fafc; color:#0f172a;
+       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 32px 24px 80px; }
+header { border-bottom: 3px solid #2563eb; padding-bottom: 18px; margin-bottom: 28px; }
+h1 { font-size: 30px; margin: 0 0 6px; letter-spacing:-0.02em; }
+h2 { font-size: 20px; margin: 38px 0 6px; }
+h3 { font-size: 15px; margin: 0 0 4px; }
+p, li { line-height: 1.6; color:#334155; }
+.sub { color:#64748b; font-size: 14px; }
+.meta { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+.chip { background:#eef2ff; color:#3730a3; border-radius:999px; padding:4px 12px; font-size:12px; font-weight:600; }
+.card { background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:18px 20px; margin:14px 0; }
+.grid2 { display:grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap:16px; }
+table { width:100%; border-collapse: collapse; font-size: 13px; background:#fff; }
+th { text-align:left; padding:10px 8px; border-bottom:2px solid #e2e8f0; color:#475569;
+     font-size:11px; text-transform:uppercase; letter-spacing:0.04em; }
+td { padding:9px 8px; border-bottom:1px solid #f1f5f9; vertical-align: top; }
+tr:hover td { background:#f8fafc; }
+.pill { display:inline-block; padding:2px 9px; border-radius:999px; font-size:11px; font-weight:700; }
+.bullish { background:#dcfce7; color:#15803d; }
+.bearish { background:#fee2e2; color:#b91c1c; }
+.neutral { background:#f1f5f9; color:#475569; }
+.num { text-align:right; font-variant-numeric: tabular-nums; }
+.up { color:#15803d; font-weight:600; }
+.down { color:#b91c1c; font-weight:600; }
+.note { font-size:12px; color:#64748b; }
+.warn { background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:14px 16px; }
+footer { margin-top:48px; border-top:1px solid #e2e8f0; padding-top:16px; font-size:12px; color:#94a3b8; }
+a { color:#2563eb; text-decoration:none; }
+a:hover { text-decoration:underline; }
+</style></head>
+<body><div class="wrap">
+<header><h1>Retail sentiment → n+1 price prediction</h1>
+<div class="sub">Hong Kong (HKEX) and South Korea (KRX) · generated 02 Dec 2026 11:12 UTC</div>
+<div class="meta"><span class="chip">2 sources per exchange</span>
+<span class="chip">Apify + Exa + yfinance</span>
+<span class="chip">walk-forward validation</span></div></header>
+<div class='card'><h2 style='margin-top:0'>Hong Kong Exchange (HKEX)</h2><p class='note'>5 tickers · sources: lihkg, telegram</p><p><a href='hkex_report.html'>Open the Hong Kong report →</a></p></div><div class='card'><h2 style='margin-top:0'>Korea Exchange (KRX)</h2><p class='note'>5 tickers · sources: naver, telegram</p><p><a href='krx_report.html'>Open the Seoul report →</a></p></div>
+<h2>All tickers</h2>
+<div class="card"><table><thead><tr><th>Exchange</th><th>Ticker</th><th>Name</th>
+<th class="num">Price</th><th class="num">Sentiment</th><th>Direction</th>
+<th class="num">Mentions</th><th class="num">Confidence</th><th>Divergence</th>
+</tr></thead><tbody><tr><td>HKEX</td><td><b>9988</b></td><td>Alibaba Group</td><td class='num'>86.7</td><td class='num'>-0.096</td><td><span class='pill neutral'>neutral</span></td><td class='num'>45</td><td class='num'>93%</td><td>none</td></tr><tr><td>HKEX</td><td><b>0700</b></td><td>Tencent Holdings</td><td class='num'>345.0</td><td class='num'>-0.041</td><td><span class='pill neutral'>neutral</span></td><td class='num'>29</td><td class='num'>84%</td><td>none</td></tr><tr><td>HKEX</td><td><b>3690</b></td><td>Meituan</td><td class='num'>66.5</td><td class='num'>-0.071</td><td><span class='pill neutral'>neutral</span></td><td class='num'>28</td><td class='num'>83%</td><td>none</td></tr><tr><td>HKEX</td><td><b>1299</b></td><td>AIA Group</td><td class='num'>73.85</td><td class='num'>-0.086</td><td><span class='pill neutral'>neutral</span></td><td class='num'>18</td><td class='num'>92%</td><td>none</td></tr><tr><td>HKEX</td><td><b>0005</b></td><td>HSBC Holdings</td><td class='num'>130.8</td><td class='num'>-0.069</td><td><span class='pill neutral'>neutral</span></td><td class='num'>10</td><td class='num'>61%</td><td>none</td></tr><tr><td>KRX</td><td><b>005930</b></td><td>Samsung Electronics</td><td class='num'>195000.0</td><td class='num'>-0.274</td><td><span class='pill bearish'>bearish</span></td><td class='num'>291</td><td class='num'>79%</td><td>price up but social sentiment negative; social and news sentiment disagree</td></tr><tr><td>KRX</td><td><b>005380</b></td><td>Hyundai Motor</td><td class='num'>271500.0</td><td class='num'>+0.071</td><td><span class='pill neutral'>neutral</span></td><td class='num'>34</td><td class='num'>81%</td><td>none</td></tr><tr><td>KRX</td><td><b>035420</b></td><td>NAVER</td><td class='num'>166400.0</td><td class='num'>+0.050</td><td><span class='pill neutral'>neutral</span></td><td class='num'>22</td><td class='num'>80%</td><td>none</td></tr><tr><td>KRX</td><td><b>035720</b></td><td>Kakao</td><td class='num'>31450.0</td><td class='num'>-0.010</td><td><span class='pill neutral'>neutral</span></td><td class='num'>16</td><td class='num'>71%</td><td>none</td></tr><tr><td>KRX</td><td><b>000660</b></td><td>SK Hynix</td><td class='num'>1283000.0</td><td class='num'>+0.035</td><td><span class='pill neutral'>neutral</span></td><td class='num'>15</td><td class='num'>72%</td><td>none</td></tr></tbody></table></div>
+<footer>Not investment advice. See each exchange page for methodology and limitations.</footer>
+</div></body></html>

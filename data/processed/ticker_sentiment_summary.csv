@@ -1,0 +1,11 @@
+ticker,mentions,weighted_sentiment,direction,mean_sentiment
+0005.HK,10,-0.069,neutral,-0.0688
+000660.KS,15,0.0345,neutral,0.0298
+005380.KS,34,0.0714,neutral,0.0691
+005930.KS,291,-0.2737,bearish,-0.2913
+035420.KS,22,0.05,neutral,0.058
+035720.KS,16,-0.0101,neutral,0.0046
+0700.HK,29,-0.0414,neutral,-0.0471
+1299.HK,18,-0.0858,neutral,-0.0812
+3690.HK,28,-0.071,neutral,-0.0712
+9988.HK,45,-0.0962,neutral,-0.0916

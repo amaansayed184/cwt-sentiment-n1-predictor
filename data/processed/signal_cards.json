@@ -1,0 +1,599 @@
+{
+  "generated_at": "2026-12-02T11:12:12+00:00",
+  "definition_of_n_plus_1": "n+1 = the next hourly bar of the exchange's trading session after the last bar in the data (e.g. the 11:00-12:00 HKT bar after the 10:00-11:00 bar).",
+  "cards": [
+    {
+      "exchange": "HKEX",
+      "exchange_name": "Hong Kong Exchange (HKEX)",
+      "currency": "HKD",
+      "ticker": "0700.HK",
+      "code": "0700",
+      "name": "Tencent Holdings",
+      "name_local": "騰訊控股",
+      "current_price": 345.0,
+      "change_24h": -1.43,
+      "change_10d": -7.46,
+      "last_bar_end_utc": "2026-12-02 08:30:00+00:00",
+      "sentiment": -0.0414,
+      "mean_sentiment": -0.0471,
+      "news_sentiment": -0.2243,
+      "direction": "neutral",
+      "confidence": 84,
+      "confidence_detail": {
+        "volume": 1.0,
+        "agreement": 0.96,
+        "source_agreement": 0.4
+      },
+      "mentions": 29,
+      "mentions_by_source": {
+        "telegram": 29
+      },
+      "position": "net long",
+      "position_counts": {
+        "long": 3,
+        "short": 1,
+        "none": 25
+      },
+      "support": [
+        339.6,
+        339.0
+      ],
+      "resistance": [
+        348.0,
+        348.8
+      ],
+      "levels_method": "swing highs/lows (hourly, k=5) + floor-trader pivots (daily) + 20-bar / 10-day range",
+      "dist_support_pct": 0.01565,
+      "dist_resistance_pct": 0.0087,
+      "top_news": {
+        "title": "腾讯、阿里巴巴、字节跳动将Nvidia芯片预算转向国内供应商 提供者 Investing.com",
+        "url": "https://cn.investing.com/news/stock-market-news/article-3695040",
+        "published_at": "2026-12-02 04:54:02+00:00",
+        "summary": "Tencent Holdings is shifting part of its Nvidia chip budget to domestic Chinese suppliers due to stricter US export controls, which could be negative for near-term Nvidia-related mood but may be neutral-to-positive for Tencent if domestic suppliers benefit; overall, the move is a reaction to policy ",
+        "source": "Roushni Nair"
+      },
+      "news_count": 6,
+      "divergence": "none",
+      "forecast_n1": {
+        "ridge_pred_close": 341.871,
+        "gbm_pred_close": 344.571,
+        "ridge_pred_ret_pct": -0.213,
+        "gbm_pred_ret_pct": 0.575
+      }
+    },
+    {
+      "exchange": "HKEX",
+      "exchange_name": "Hong Kong Exchange (HKEX)",
+      "currency": "HKD",
+      "ticker": "9988.HK",
+      "code": "9988",
+      "name": "Alibaba Group",
+      "name_local": "阿里巴巴",
+      "current_price": 86.7,
+      "change_24h": -0.74,
+      "change_10d": 1.7,
+      "last_bar_end_utc": "2026-12-02 08:30:00+00:00",
+      "sentiment": -0.0962,
+      "mean_sentiment": -0.0916,
+      "news_sentiment": 0.1161,
+      "direction": "neutral",
+      "confidence": 93,
+      "confidence_detail": {
+        "volume": 1.0,
+        "agreement": 0.81,
+        "source_agreement": 0.96
+      },
+      "mentions": 45,
+      "mentions_by_source": {
+        "lihkg": 3,
+        "telegram": 42
+      },
+      "position": "net long",
+      "position_counts": {
+        "long": 3,
+        "short": 1,
+        "none": 41
+      },
+      "support": [
+        85.7,
+        85.633
+      ],
+      "resistance": [
+        87.833,
+        87.9
+      ],
+      "levels_method": "swing highs/lows (hourly, k=5) + floor-trader pivots (daily) + 20-bar / 10-day range",
+      "dist_support_pct": 0.01153,
+      "dist_resistance_pct": 0.01307,
+      "top_news": {
+        "title": "Exclusive-Tencent, Alibaba, and ByteDance shift Nvidia budgets to domestic chips after US curbs, sources say By Reuters",
+        "url": "https://www.investing.com/news/stock-market-news/exclusivetencent-alibaba-and-bytedance-shift-nvidia-budgets-to-domestic-chips-after-us-curbs-5060309",
+        "published_at": "2026-12-02 04:20:51+00:00",
+        "summary": "Alibaba Group is shifting part of its 2027 Nvidia-related budget to domestic Chinese chip alternatives in response to new US export curbs, a development viewed as negative for Nvidia exposure but potentially neutral-to-negative for Alibaba’s near-term AI cost structure; for Alibaba’s share price, th",
+        "source": "investing.com"
+      },
+      "news_count": 6,
+      "divergence": "none",
+      "forecast_n1": {
+        "ridge_pred_close": 86.927,
+        "gbm_pred_close": 86.739,
+        "ridge_pred_ret_pct": 0.147,
+        "gbm_pred_ret_pct": -0.07
+      }
+    },
+    {
+      "exchange": "HKEX",
+      "exchange_name": "Hong Kong Exchange (HKEX)",
+      "currency": "HKD",
+      "ticker": "0005.HK",
+      "code": "0005",
+      "name": "HSBC Holdings",
+      "name_local": "滙豐控股",
+      "current_price": 130.8,
+      "change_24h": 0.69,
+      "change_10d": -3.82,
+      "last_bar_end_utc": "2026-12-02 08:30:00+00:00",
+      "sentiment": -0.069,
+      "mean_sentiment": -0.0688,
+      "news_sentiment": 0.4291,
+      "direction": "neutral",
+      "confidence": 61,
+      "confidence_detail": {
+        "volume": 0.5,
+        "agreement": 0.96,
+        "source_agreement": 0.4
+      },
+      "mentions": 10,
+      "mentions_by_source": {
+        "telegram": 10
+      },
+      "position": "net long",
+      "position_counts": {
+        "long": 2,
+        "short": 0,
+        "none": 8
+      },
+      "support": [
+        130.5,
+        130.0
+      ],
+      "resistance": [
+        131.0,
+        131.3
+      ],
+      "levels_method": "swing highs/lows (hourly, k=5) + floor-trader pivots (daily) + 20-bar / 10-day range",
+      "dist_support_pct": 0.00229,
+      "dist_resistance_pct": 0.00153,
+      "top_news": {
+        "title": "小摩：維持匯控(00005)、渣打(02888)“增持”評級 目標價185及290港元 作者 智通財經",
+        "url": "https://hk.investing.com/news/stock-market-news/article-1785968",
+        "published_at": "2026-12-02 06:59:15+00:00",
+        "summary": "Moody’s Global Research maintains HSBC Holdings (00005) and Standard Chartered (02888) on an “overweight” (增持) rating with target prices HK$185 and HK$290, respectively; this is framed as a positive development for the shares, suggesting earnings resilience and potential upside despite recent declin",
+        "source": "hk.investing.com"
+      },
+      "news_count": 6,
+      "divergence": "none",
+      "forecast_n1": {
+        "ridge_pred_close": 130.625,
+        "gbm_pred_close": 130.618,
+        "ridge_pred_ret_pct": -0.134,
+        "gbm_pred_ret_pct": -0.139
+      }
+    },
+    {
+      "exchange": "HKEX",
+      "exchange_name": "Hong Kong Exchange (HKEX)",
+      "currency": "HKD",
+      "ticker": "3690.HK",
+      "code": "3690",
+      "name": "Meituan",
+      "name_local": "美團",
+      "current_price": 66.5,
+      "change_24h": 0.53,
+      "change_10d": -5.2,
+      "last_bar_end_utc": "2026-12-02 08:30:00+00:00",
+      "sentiment": -0.071,
+      "mean_sentiment": -0.0712,
+      "news_sentiment": 0.3076,
+      "direction": "neutral",
+      "confidence": 83,
+      "confidence_detail": {
+        "volume": 1.0,
+        "agreement": 0.95,
+        "source_agreement": 0.4
+      },
+      "mentions": 28,
+      "mentions_by_source": {
+        "telegram": 28
+      },
+      "position": "net long",
+      "position_counts": {
+        "long": 2,
+        "short": 0,
+        "none": 26
+      },
+      "support": [
+        66.25,
+        66.1
+      ],
+      "resistance": [
+        67.8,
+        68.2
+      ],
+      "levels_method": "swing highs/lows (hourly, k=5) + floor-trader pivots (daily) + 20-bar / 10-day range",
+      "dist_support_pct": 0.00376,
+      "dist_resistance_pct": 0.01955,
+      "top_news": {
+        "title": "【券商聚焦】申万宏源维持美团（03690）“买入”评级 指外卖竞争迎拐点_大风号_凤凰网",
+        "url": "https://feng.ifeng.com/c/8yWX8heQCy9",
+        "published_at": "2026-12-02 02:58:50+00:00",
+        "summary": "The key development is that Shenwan Hongyuan maintains a Buy rating for Meituan, citing a Q3 2026 profit surge and an inflection point in delivery competition, which is positive for the share price.",
+        "source": "feng.ifeng.com"
+      },
+      "news_count": 6,
+      "divergence": "none",
+      "forecast_n1": {
+        "ridge_pred_close": 66.042,
+        "gbm_pred_close": 66.515,
+        "ridge_pred_ret_pct": -0.689,
+        "gbm_pred_ret_pct": 0.023
+      }
+    },
+    {
+      "exchange": "HKEX",
+      "exchange_name": "Hong Kong Exchange (HKEX)",
+      "currency": "HKD",
+      "ticker": "1299.HK",
+      "code": "1299",
+      "name": "AIA Group",
+      "name_local": "友邦保險",
+      "current_price": 73.85,
+      "change_24h": -0.54,
+      "change_10d": -3.9,
+      "last_bar_end_utc": "2026-12-02 08:30:00+00:00",
+      "sentiment": -0.0858,
+      "mean_sentiment": -0.0812,
+      "news_sentiment": 0.2212,
+      "direction": "neutral",
+      "confidence": 92,
+      "confidence_detail": {
+        "volume": 0.9,
+        "agreement": 0.94,
+        "source_agreement": 0.92
+      },
+      "mentions": 18,
+      "mentions_by_source": {
+        "lihkg": 1,
+        "telegram": 17
+      },
+      "position": "net long",
+      "position_counts": {
+        "long": 2,
+        "short": 0,
+        "none": 16
+      },
+      "support": [
+        73.417,
+        73.35
+      ],
+      "resistance": [
+        74.333,
+        74.6
+      ],
+      "levels_method": "swing highs/lows (hourly, k=5) + floor-trader pivots (daily) + 20-bar / 10-day range",
+      "dist_support_pct": 0.00586,
+      "dist_resistance_pct": 0.00654,
+      "top_news": {
+        "title": "AIA IPO won’t affect Malaysian policyholders",
+        "url": "https://theedgemalaysia.com/article/aia-ipo-won%E2%80%99t-affect-malaysian-policyholders",
+        "published_at": "2026-12-02 00:00:00+00:00",
+        "summary": "AIA Group’s IPO plan is unlikely to affect Malaysian policyholders and is broadly neutral to the share price, given its Malaysian operations remain governed by Bank Negara Malaysia and have shown resilience despite the parent’s US troubles.",
+        "source": "theedgemalaysia.com"
+      },
+      "news_count": 6,
+      "divergence": "none",
+      "forecast_n1": {
+        "ridge_pred_close": 73.742,
+        "gbm_pred_close": 73.688,
+        "ridge_pred_ret_pct": 0.056,
+        "gbm_pred_ret_pct": -0.017
+      }
+    },
+    {
+      "exchange": "KRX",
+      "exchange_name": "Korea Exchange (KRX)",
+      "currency": "KRW",
+      "ticker": "005930.KS",
+      "code": "005930",
+      "name": "Samsung Electronics",
+      "name_local": "삼성전자",
+      "current_price": 195000.0,
+      "change_24h": 1.19,
+      "change_10d": 0.41,
+      "last_bar_end_utc": "2026-12-02 06:00:00+00:00",
+      "sentiment": -0.2737,
+      "mean_sentiment": -0.2913,
+      "news_sentiment": 0.3407,
+      "direction": "bearish",
+      "confidence": 79,
+      "confidence_detail": {
+        "volume": 1.0,
+        "agreement": 0.56,
+        "source_agreement": 0.67
+      },
+      "mentions": 291,
+      "mentions_by_source": {
+        "naver": 283,
+        "telegram": 8
+      },
+      "position": "mixed",
+      "position_counts": {
+        "long": 27,
+        "short": 20,
+        "none": 244
+      },
+      "support": [
+        193700.0,
+        191566.667
+      ],
+      "resistance": [
+        197033.333,
+        200966.667
+      ],
+      "levels_method": "swing highs/lows (hourly, k=5) + floor-trader pivots (daily) + 20-bar / 10-day range",
+      "dist_support_pct": 0.00667,
+      "dist_resistance_pct": 0.01043,
+      "top_news": {
+        "title": "KOSPI pares 3% intraday gain as Nvidia CEO's testimony weighs - The Korea Times",
+        "url": "https://www.koreatimes.co.kr/economy/20261202/kospi-pares-3-intraday-gain-as-nvidia-ceos-testimony-weighs",
+        "published_at": "2026-12-02 07:09:03+00:00",
+        "summary": "Samsung Electronics closed up 1.19% as part of a broader semiconductors rally, which is positive for its share price.",
+        "source": "Park Han-sol"
+      },
+      "news_count": 6,
+      "divergence": "price up but social sentiment negative; social and news sentiment disagree",
+      "forecast_n1": {
+        "ridge_pred_close": 194554.885,
+        "gbm_pred_close": 193934.232,
+        "ridge_pred_ret_pct": 0.08,
+        "gbm_pred_ret_pct": -0.24
+      }
+    },
+    {
+      "exchange": "KRX",
+      "exchange_name": "Korea Exchange (KRX)",
+      "currency": "KRW",
+      "ticker": "000660.KS",
+      "code": "000660",
+      "name": "SK Hynix",
+      "name_local": "SK하이닉스",
+      "current_price": 1283000.0,
+      "change_24h": 2.46,
+      "change_10d": 15.03,
+      "last_bar_end_utc": "2026-12-02 06:00:00+00:00",
+      "sentiment": 0.0345,
+      "mean_sentiment": 0.0298,
+      "news_sentiment": 0.4698,
+      "direction": "neutral",
+      "confidence": 72,
+      "confidence_detail": {
+        "volume": 0.75,
+        "agreement": 0.94,
+        "source_agreement": 0.4
+      },
+      "mentions": 15,
+      "mentions_by_source": {
+        "telegram": 15
+      },
+      "position": "net long",
+      "position_counts": {
+        "long": 5,
+        "short": 0,
+        "none": 10
+      },
+      "support": [
+        1266666.667,
+        1242333.333
+      ],
+      "resistance": [
+        1299333.333,
+        1323666.667
+      ],
+      "levels_method": "swing highs/lows (hourly, k=5) + floor-trader pivots (daily) + 20-bar / 10-day range",
+      "dist_support_pct": 0.01273,
+      "dist_resistance_pct": 0.01273,
+      "top_news": {
+        "title": "SK hynix Soars 20% in a Week as Memory Stocks Rebound and It Doubles Its Buyback | TIKR.com",
+        "url": "https://www.tikr.com/blog/sk-hynix-soars-20-in-a-week-as-memory-stocks-rebound-and-it-doubles-its-buyback",
+        "published_at": "2026-12-02 09:00:00+00:00",
+        "summary": "The key development is SK hynix doubling its buyback, which, along with a broader rebound in memory stocks, is positive for its share price.",
+        "source": "Gian Estrada"
+      },
+      "news_count": 6,
+      "divergence": "none",
+      "forecast_n1": {
+        "ridge_pred_close": 1291009.426,
+        "gbm_pred_close": 1288520.976,
+        "ridge_pred_ret_pct": -0.385,
+        "gbm_pred_ret_pct": -0.577
+      }
+    },
+    {
+      "exchange": "KRX",
+      "exchange_name": "Korea Exchange (KRX)",
+      "currency": "KRW",
+      "ticker": "035420.KS",
+      "code": "035420",
+      "name": "NAVER",
+      "name_local": "네이버",
+      "current_price": 166400.0,
+      "change_24h": 0.97,
+      "change_10d": -2.41,
+      "last_bar_end_utc": "2026-12-02 06:00:00+00:00",
+      "sentiment": 0.05,
+      "mean_sentiment": 0.058,
+      "news_sentiment": 0.2224,
+      "direction": "neutral",
+      "confidence": 80,
+      "confidence_detail": {
+        "volume": 1.0,
+        "agreement": 0.82,
+        "source_agreement": 0.4
+      },
+      "mentions": 22,
+      "mentions_by_source": {
+        "telegram": 22
+      },
+      "position": "net long",
+      "position_counts": {
+        "long": 5,
+        "short": 2,
+        "none": 15
+      },
+      "support": [
+        165933.333,
+        165000.0
+      ],
+      "resistance": [
+        166900.0,
+        167166.667
+      ],
+      "levels_method": "swing highs/lows (hourly, k=5) + floor-trader pivots (daily) + 20-bar / 10-day range",
+      "dist_support_pct": 0.0028,
+      "dist_resistance_pct": 0.003,
+      "top_news": {
+        "title": "Naver AI Factory Lands First 2 Trillion Won Deal, but Customers and Pricing Will Decide Returns < Insight Global News < 일반 < 기사본문 - 인사이트코리아",
+        "url": "https://www.insightkorea.co.kr/news/articleView.html?idxno=260258",
+        "published_at": "2026-12-02 03:20:00+00:00",
+        "summary": "Naver’s key development is securing its first 2 trillion won AI Factory supply deal (about 20 MW) with a U.S. AI company, signaling a positive milestone but profitability remains uncertain due to high upfront depreciation and pricing/volume risk.",
+        "source": "이남주 기자"
+      },
+      "news_count": 6,
+      "divergence": "none",
+      "forecast_n1": {
+        "ridge_pred_close": 164410.589,
+        "gbm_pred_close": 165812.286,
+        "ridge_pred_ret_pct": -0.898,
+        "gbm_pred_ret_pct": -0.053
+      }
+    },
+    {
+      "exchange": "KRX",
+      "exchange_name": "Korea Exchange (KRX)",
+      "currency": "KRW",
+      "ticker": "035720.KS",
+      "code": "035720",
+      "name": "Kakao",
+      "name_local": "카카오",
+      "current_price": 31450.0,
+      "change_24h": 1.13,
+      "change_10d": -1.42,
+      "last_bar_end_utc": "2026-12-02 06:00:00+00:00",
+      "sentiment": -0.0101,
+      "mean_sentiment": 0.0046,
+      "news_sentiment": 0.2405,
+      "direction": "neutral",
+      "confidence": 71,
+      "confidence_detail": {
+        "volume": 0.8,
+        "agreement": 0.84,
+        "source_agreement": 0.4
+      },
+      "mentions": 16,
+      "mentions_by_source": {
+        "telegram": 16
+      },
+      "position": "mixed",
+      "position_counts": {
+        "long": 4,
+        "short": 3,
+        "none": 9
+      },
+      "support": [
+        31250.0,
+        31216.667
+      ],
+      "resistance": [
+        31583.333,
+        31800.0
+      ],
+      "levels_method": "swing highs/lows (hourly, k=5) + floor-trader pivots (daily) + 20-bar / 10-day range",
+      "dist_support_pct": 0.00636,
+      "dist_resistance_pct": 0.00424,
+      "top_news": {
+        "title": "카카오 3만1050원 보합권…직원 주식보상 12월 집행 < 증시 < 금융 < 경제 < 기사본문 - 잡포스트(JOBPOST)",
+        "url": "https://www.job-post.co.kr/news/articleView.html?idxno=242476",
+        "published_at": "2026-12-02 04:57:09+00:00",
+        "summary": "Kakao is planning to distribute 360,000+ shares as employee stock compensation in December, which is a neutral-to-positive development for the stock in the near term, with the current price showing a small gain.",
+        "source": "전진홍 기자"
+      },
+      "news_count": 6,
+      "divergence": "none",
+      "forecast_n1": {
+        "ridge_pred_close": 31004.184,
+        "gbm_pred_close": 31303.267,
+        "ridge_pred_ret_pct": -0.148,
+        "gbm_pred_ret_pct": 0.816
+      }
+    },
+    {
+      "exchange": "KRX",
+      "exchange_name": "Korea Exchange (KRX)",
+      "currency": "KRW",
+      "ticker": "005380.KS",
+      "code": "005380",
+      "name": "Hyundai Motor",
+      "name_local": "현대차",
+      "current_price": 271500.0,
+      "change_24h": -2.32,
+      "change_10d": 3.43,
+      "last_bar_end_utc": "2026-12-02 06:00:00+00:00",
+      "sentiment": 0.0714,
+      "mean_sentiment": 0.0691,
+      "news_sentiment": 0.1611,
+      "direction": "neutral",
+      "confidence": 81,
+      "confidence_detail": {
+        "volume": 1.0,
+        "agreement": 0.85,
+        "source_agreement": 0.4
+      },
+      "mentions": 34,
+      "mentions_by_source": {
+        "telegram": 34
+      },
+      "position": "net long",
+      "position_counts": {
+        "long": 7,
+        "short": 2,
+        "none": 25
+      },
+      "support": [
+        267000.0,
+        266500.0
+      ],
+      "resistance": [
+        275500.0,
+        279000.0
+      ],
+      "levels_method": "swing highs/lows (hourly, k=5) + floor-trader pivots (daily) + 20-bar / 10-day range",
+      "dist_support_pct": 0.01657,
+      "dist_resistance_pct": 0.01473,
+      "top_news": {
+        "title": "SK, Doosan ETFs Jump 19% While Hyundai Motor Lags at 2%",
+        "url": "https://en.sedaily.com/market/2026/12/02/sk-doosan-etfs-jump-19-percent-while-hyundai-motor-lags-at",
+        "published_at": "2026-12-02 08:53:18+00:00",
+        "summary": "Hyundai Motor’s shares were flat amid an overall auto-sector slump, which is a neutral-to-negative development for its stock.",
+        "source": "Shin Ji-min"
+      },
+      "news_count": 6,
+      "divergence": "none",
+      "forecast_n1": {
+        "ridge_pred_close": 272293.564,
+        "gbm_pred_close": 270591.355,
+        "ridge_pred_ret_pct": 0.85,
+        "gbm_pred_ret_pct": 0.219
+      }
+    }
+  ]
+}

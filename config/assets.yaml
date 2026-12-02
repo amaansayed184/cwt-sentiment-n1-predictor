@@ -1,0 +1,137 @@
+# Data-driven configuration for the sentiment pipeline.
+# Everything the pipeline scrapes, scores or reports is defined here so that
+# adding an exchange or ticker never requires touching Python code.
+
+settings:
+  # Observation window used for scraping and feature building.
+  lookback_days: 10
+  # Price bar size used for the n+1 prediction target ("1h" = next hourly bar).
+  bar_interval: "1h"
+  # Timezone of the exchange, used only for display; all storage is UTC.
+  report_timezone: "Asia/Hong_Kong"
+
+sentiment:
+  # Which scorer to use: "hf" (local multilingual transformer, the default),
+  # "lexicon" (offline finance dictionary, no downloads) or "llm" (needs
+  # ANTHROPIC_API_KEY/OPENAI_API_KEY). If the HF model cannot be loaded the
+  # scorer falls back to the lexicon per post instead of failing the run.
+  backend: "hf"
+  hf_model: "cardiffnlp/twitter-xlm-roberta-base-sentiment"
+  # Direction thresholds applied to the engagement-weighted sentiment score.
+  bullish_threshold: 0.15
+  bearish_threshold: -0.15
+  # Engagement weighting: log1p scaling prevents one viral post from dominating.
+  weight_likes: 1.0
+  weight_replies: 1.0
+  weight_views: 0.15
+  weight_followers: 0.5
+  max_weight: 12.0
+
+model:
+  # Walk-forward (expanding window) validation settings.
+  min_train_bars: 60      # first training window (bars)
+  test_window_bars: 20    # size of each out-of-sample fold
+  ridge_alpha: 1.0
+  # Naive baseline predicts a zero return; its directional accuracy is not
+  # meaningful and is reported as n/a rather than 0%.
+  gbm_estimators: 200
+  gbm_learning_rate: 0.05
+  gbm_max_depth: 3
+
+exchanges:
+  - id: HKEX
+    name: "Hong Kong Exchange (HKEX)"
+    city: "Hong Kong"
+    timezone: "Asia/Hong_Kong"          # UTC+8
+    currency: "HKD"
+    price_suffix: ".HK"                   # yfinance suffix
+    # Sources must come from the allowed list in the assignment brief.
+    sources: ["lihkg", "telegram"]
+    tickers:
+      - ticker: "0700.HK"
+        code: "0700"
+        name: "Tencent Holdings"
+        name_local: "騰訊控股"
+        keywords: ["騰訊", "腾讯", "0700", "700", "Tencent", "$0700"]
+      - ticker: "9988.HK"
+        code: "9988"
+        name: "Alibaba Group"
+        name_local: "阿里巴巴"
+        keywords: ["阿里巴巴", "9988", "Alibaba", "$9988", "巴巴"]
+      - ticker: "0005.HK"
+        code: "0005"
+        name: "HSBC Holdings"
+        name_local: "滙豐控股"
+        keywords: ["滙豐", "匯豐", "0005", "HSBC", "$0005"]
+      - ticker: "3690.HK"
+        code: "3690"
+        name: "Meituan"
+        name_local: "美團"
+        keywords: ["美團", "美团", "3690", "Meituan", "$3690"]
+      - ticker: "1299.HK"
+        code: "1299"
+        name: "AIA Group"
+        name_local: "友邦保險"
+        keywords: ["友邦", "1299", "AIA", "$1299"]
+
+  - id: KRX
+    name: "Korea Exchange (KRX)"
+    city: "Seoul"
+    timezone: "Asia/Seoul"               # UTC+9
+    currency: "KRW"
+    price_suffix: ".KS"
+    sources: ["naver", "telegram"]
+    tickers:
+      - ticker: "005930.KS"
+        code: "005930"
+        name: "Samsung Electronics"
+        name_local: "삼성전자"
+        keywords: ["삼성전자", "005930", "Samsung"]
+      - ticker: "000660.KS"
+        code: "000660"
+        name: "SK Hynix"
+        name_local: "SK하이닉스"
+        keywords: ["SK하이닉스", "하이닉스", "000660", "Hynix"]
+      - ticker: "035420.KS"
+        code: "035420"
+        name: "NAVER"
+        name_local: "네이버"
+        keywords: ["네이버", "035420", "NAVER"]
+      - ticker: "035720.KS"
+        code: "035720"
+        name: "Kakao"
+        name_local: "카카오"
+        keywords: ["카카오", "035720", "Kakao"]
+      - ticker: "005380.KS"
+        code: "005380"
+        name: "Hyundai Motor"
+        name_local: "현대차"
+        keywords: ["현대차", "현대자동차", "005380", "Hyundai"]
+
+# Apify actors used per social source. `input` values are merged with the
+# per-ticker search terms built by src/ingest/apify_client.py.
+actors:
+  lihkg:
+    actor_id: "claude_code_reviewer~lihkg-scraper-en"
+    mode: "search"
+    max_items_per_keyword: 25
+    order: "desc_create_time"
+  naver:
+    actor_id: "hgservices~naver-stock-discussion-scraper"
+    # Naver boards are busy: 80 posts covered under two days, so we take more
+    # (still only ~$0.00004 per post) to span the full 10-day window. Runs are
+    # per stock: 500 posts in one run starved the other four boards.
+    max_results_per_stock: 120
+  telegram:
+    actor_id: "lofomachines~telegram-keyword-search-scraper"
+    mode: "keyword"
+    max_results_per_keyword: 30
+    country_code: "hk"     # overridden per exchange at runtime
+    language_code: "zh"
+
+news:
+  provider: "exa"
+  results_per_ticker: 6
+  # Query template; {name} and {name_local} are substituted per ticker.
+  query_template: "{name} stock news"
+  category: "news"
