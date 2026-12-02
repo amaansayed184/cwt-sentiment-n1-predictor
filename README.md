@@ -35,6 +35,13 @@ look like.
 What would be needed to test the hypothesis properly is in
 [Limitations](#limitations-and-what-id-do-next) — not more tuning on this sample.
 
+> **Coverage caveat (read with the results).** Two social sources are
+> *configured* per exchange, but the committed scrape only has posts from both
+> for **3 of the 10 tickers**. Naver returned posts for Samsung alone, and LIHKG
+> matched 2 of the 5 HK tickers, so **seven tickers are Telegram-only**. The
+> sentiment comparison for those seven is therefore a Telegram-only signal, not
+> a cross-source one. Full per-ticker audit in [Data collected](#data-collected).
+
 ---
 
 ## Quick start
@@ -61,7 +68,8 @@ python -m pytest -q
 
 Then open `reports/index.html` (double-click — it works offline).
 
-`make setup`, `make run`, `make test`, `make report` wrap the same commands.
+`make setup`, `make run`, `make test`, `make report` wrap the same commands;
+`make coverage` audits per-ticker source coverage (see below).
 
 ### Re-running the report from the committed data
 
@@ -101,6 +109,7 @@ src/
   ingest/
     apify_client.py        retries, cost log, budget guard, raw dumps
     social.py              LIHKG / Naver / Telegram → one 13-column schema
+    coverage.py            per-ticker audit: which configured source returned 0 posts
     news.py                Exa search with date filter + per-article summary
     prices.py              yfinance hourly + daily, converted to UTC
   sentiment/
@@ -179,19 +188,60 @@ forecast, not a validated result.
 
 Window: **22 Nov – 2 Dec 2026** (10 days).
 
-| Exchange | Source | Actor | Posts |
-|---|---|---|---:|
-| HKEX | LIHKG 財經台 | `claude_code_reviewer~lihkg-scraper-en` | 4 |
-| HKEX | Telegram channels | `lofomachines~telegram-keyword-search-scraper` | 126 |
-| KRX | Naver 종목토론실 | `hgservices~naver-stock-discussion-scraper` | 283 |
-| KRX | Telegram channels | `lofomachines~telegram-keyword-search-scraper` | 95 |
+### Configured sources and actors
+
+| Exchange | Configured social sources | Actors |
+|---|---|---|
+| HKEX | LIHKG 財經台 + Telegram channels | `claude_code_reviewer~lihkg-scraper-en`, `lofomachines~telegram-keyword-search-scraper` |
+| KRX | Naver 종목토론실 + Telegram channels | `hgservices~naver-stock-discussion-scraper`, `lofomachines~telegram-keyword-search-scraper` |
+
+### Actual per-ticker coverage (the honest version)
+
+Configuring two sources per exchange is not the same as getting two per ticker,
+and the committed scrape did **not** get two per ticker. Counts below are
+`data/processed/source_coverage.csv`, generated from the committed posts:
+
+| Exchange | Ticker | LIHKG | Naver | Telegram | Sources with posts |
+|---|---|---:|---:|---:|---:|
+| HKEX | 0700.HK | 0 | – | 29 | 1 of 2 |
+| HKEX | 9988.HK | 3 | – | 42 | **2 of 2** |
+| HKEX | 0005.HK | 0 | – | 10 | 1 of 2 |
+| HKEX | 3690.HK | 0 | – | 28 | 1 of 2 |
+| HKEX | 1299.HK | 1 | – | 17 | **2 of 2** |
+| KRX | 005930.KS | – | 283 | 8 | **2 of 2** |
+| KRX | 000660.KS | – | 0 | 15 | 1 of 2 |
+| KRX | 035420.KS | – | 0 | 22 | 1 of 2 |
+| KRX | 035720.KS | – | 0 | 16 | 1 of 2 |
+| KRX | 005380.KS | – | 0 | 34 | 1 of 2 |
+
+**13 of 20 configured (ticker, source) pairs returned posts; 7 returned zero.**
+Only **3 of 10 tickers** (9988.HK, 1299.HK, 005930.KS) actually have two social
+sources. The other seven are **Telegram-only**, so for them the
+"with vs without sentiment" comparison measures one source, not two.
+
+None of the 283 Naver posts belong to any stock other than Samsung: the
+per-stock actor run for the other four boards returned nothing inside the window.
+LIHKG produced 4 posts across 2 threads; the finance board is dominated by
+generic megathreads ("美股認真討論區", "定期存款討論區") and only a handful of threads
+in the window name one of the five stocks.
+
+This is a coverage failure reported as one — the numbers are not padded by
+merging sources, and no post is attributed to a ticker it does not mention.
+
+### Checking coverage yourself
+
+```bash
+python -m src.ingest.coverage           # table + data/processed/source_coverage.csv
+python -m src.ingest.coverage --strict  # exit 1 if any configured source is empty
+make coverage                           # same as --strict
+```
+
+The ingest stage runs this audit automatically after each scrape and logs a
+`WARNING` for every ticker whose configured source returned zero posts, so a
+source that silently under-delivers cannot be missed in a future run.
 
 Plus **60 news articles** (6 per ticker, Exa, with a one-sentence summary each)
 and **645 hourly / 1,265 daily price bars**.
-
-LIHKG volume is genuinely thin: the finance board is dominated by generic
-megathreads ("美股認真討論區", "定期存款討論區") and only a handful of threads in
-the window name one of the five stocks. This is reported, not hidden.
 
 ---
 
@@ -242,11 +292,12 @@ only sees *distance* to the nearest level, not the raw price.
 ## Tests
 
 ```bash
-python -m pytest -q      # 37 passed
+python -m pytest -q      # 42 passed
 ```
 
 | File | Covers |
 |---|---|
+| `test_coverage.py` | every configured (ticker, source) pair is audited, zero-post cells are surfaced, per-ticker source counts |
 | `test_alignment.py` | post→bar assignment, overnight/weekend posts, pending bars, the look-ahead assertion |
 | `test_features.py` | corrupts all future prices and asserts earlier features are unchanged; target definition |
 | `test_sentiment.py` | lexicon signs in 3 languages, negation, bounds, weighting, aggregation, position extraction |
@@ -286,7 +337,12 @@ python -m pytest -q      # 37 passed
    counts. They stay null and contribute zero weight.
 5. **Notional overlap** between social attention and news: both partly reflect the
    same events, so the "sentiment adds value" test is not a clean causal test.
-6. **No transaction costs or execution model** — this measures forecast error, not
+6. **Uneven source coverage (7 of 20 configured pairs empty).** Only 3 of the 10
+   tickers have two social sources; the rest are Telegram-only because Naver
+   returned posts for Samsung alone and LIHKG matched 2 of 5 HK tickers. The
+   brief's "two sources per exchange" is satisfied at exchange level, not per
+   ticker, and the README says so rather than implying otherwise.
+7. **No transaction costs or execution model** — this measures forecast error, not
    tradable edge.
 
 **Next steps, in order of expected value**

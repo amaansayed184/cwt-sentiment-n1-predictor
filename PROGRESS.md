@@ -35,7 +35,7 @@
 - Reports generated from that data (`reports/index.html`).
 - README, CONCEPTS, REPRODUCE, APIFY_COSTS, DECISIONS and the submission email
   are written and consistent with the numbers in `data/processed/`.
-- 37 tests passing.
+- 42 tests passing (including the source-coverage audit).
 
 ## Next (for a follow-up, not this submission)
 
@@ -43,6 +43,11 @@
 
 ## Known issues
 
+- **Uneven per-ticker source coverage.** Two sources are configured per exchange,
+  but only 13 of 20 (ticker, source) pairs returned posts: Naver covered Samsung
+  only, LIHKG covered 2 of 5 HK tickers, so 7 of 10 tickers are Telegram-only.
+  `src/ingest/coverage.py` audits this on every ingest run and
+  `make coverage --strict` fails on a zero-post pair; the README states it.
 - **LIHKG volume is low.** 財經台 carries few per-ticker threads; only a handful
   of the 250 listed threads mention the five tickers. Documented, not hidden.
 - **Telegram is channel content, not pure retail chatter.** Keyword search

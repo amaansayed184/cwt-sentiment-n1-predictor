@@ -13,6 +13,8 @@ One line per decision: what was chosen and why. Chronological.
 - **Telegram queries use the local-language company name only** — a bare "0700" matched Hong Kong light-rail timetables, so keyword precision beats keyword count.
 - **Naver `maxResults` raised from 80 to 500 per stock** — 80 posts covered under two days on busy boards, leaving the 10-day window nearly empty for KRX.
 - **No scraping outside the allowed source list and no paid actor rentals** — the brief forbids other sources and Blocker 4 requires approval for rentals; nothing needed one.
+- **Social coverage is audited per (ticker, source) pair, not per exchange** — an exchange total hides a source that worked for one ticker only (Naver returned 283 Samsung posts and nothing for the other four KRX boards). The ingest stage now writes `source_coverage.csv` and logs a warning for every zero-post cell, and `python -m src.ingest.coverage --strict` fails on any gap; the README reports the real 13/20 coverage instead of implying two sources per ticker.
+- **Coverage gaps are reported, never filled by reattributing posts** — a Telegram post is counted for every ticker it mentions and for no other, so a single-source ticker stays visibly single-source rather than inheriting sibling posts to look balanced.
 - **Budget guard at $4 with a per-run estimate check** — the brief asks to stop near $4; actual spend is logged in `logs/apify_runs.jsonl` and reported in `docs/APIFY_COSTS.md`.
 
 ## Sentiment

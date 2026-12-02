@@ -379,6 +379,25 @@ def build_exchange_report(exchange: Exchange, cards: list[dict], posts: pd.DataF
     pred_figs = "".join(f"<div class='card'>{prediction_chart(predictions, c)}</div>"
                         for c in sorted(ex_cards, key=lambda x: -x["mentions"]))
 
+    # Per-ticker source coverage: a configured source that returned no posts is
+    # stated on the page, not hidden behind an exchange-level total.
+    missing_pairs = [
+        (t, s) for t in tickers for s in sources
+        if ex_posts[(ex_posts["ticker"] == t) & (ex_posts["source"] == s)].empty
+    ]
+    fully_covered = sum(
+        1 for t in tickers
+        if all(not ex_posts[(ex_posts["ticker"] == t) & (ex_posts["source"] == s)].empty
+               for s in sources)
+    )
+    coverage_note = (
+        f"{fully_covered} of {len(tickers)} tickers have posts from every configured "
+        f"source; {len(missing_pairs)} of {len(tickers) * len(sources)} "
+        f"(ticker, source) pairs returned zero posts"
+        + (" (" + ", ".join(f"{t}: no {s}" for t, s in missing_pairs) + ")" if missing_pairs else "")
+        + ". Tickers without both sources are effectively a single-source signal."
+    )
+
     generated = datetime.now(timezone.utc).strftime("%d %b %Y %H:%M UTC")
     html = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -441,6 +460,7 @@ is the comparable number; the per-ticker table below is the honest view.</p>
   ridge regression and gradient boosting, each with and without sentiment features, evaluated
   with an expanding-window walk-forward split. Metrics: RMSE, MAE, MAPE on price and directional
   accuracy, always compared with the naive baseline.</p>
+  <p><b>Source coverage.</b> {escape(coverage_note)}</p>
   <p class="warn"><b>Limitations.</b> The window is only 10 days (~60 hourly bars per ticker),
   so the out-of-sample sample is tiny and the confidence intervals around every metric are wide.
   Telegram posts are channel/news content rather than pure retail chatter, LIHKG exposes no view

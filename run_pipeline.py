@@ -83,6 +83,18 @@ def stage_ingest(cfg, exchange_ids: list[str]) -> None:
         log.info("saved %d posts for %d tickers (Apify spend so far $%.2f)",
                  len(posts), posts["ticker"].nunique(), total_spent_usd())
 
+    # -- coverage audit ------------------------------------------------
+    # An exchange-level post total hides a source that worked for only one of
+    # its tickers, so every configured (ticker, source) pair is checked and the
+    # empty ones are logged and written out. This is the honest measure of
+    # "two social sources per exchange".
+    from src.ingest.coverage import log_coverage, source_coverage, ticker_coverage
+
+    coverage = source_coverage(posts, cfg)
+    coverage.to_csv(P / "source_coverage.csv", index=False)
+    ticker_coverage(coverage).to_csv(P / "ticker_source_coverage.csv", index=False)
+    log_coverage(coverage)
+
     # -- news -----------------------------------------------------------
     news = pd.DataFrame(fetch_all_news(cfg))
     if not news.empty:

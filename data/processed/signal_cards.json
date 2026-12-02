@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T11:20:17+00:00",
+  "generated_at": "2026-12-02T13:29:49+00:00",
   "definition_of_n_plus_1": "n+1 = the next hourly bar of the exchange's trading session after the last bar in the data (e.g. the 11:00-12:00 HKT bar after the 10:00-11:00 bar).",
   "cards": [
     {

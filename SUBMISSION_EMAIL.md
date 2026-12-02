@@ -16,7 +16,7 @@
 > sentiment, direction, confidence, stated retail position, support/resistance,
 > top news, divergence flag) and an interactive HTML report per exchange.
 >
-> **Data sources (2 social sources per exchange, from your allowed list)**
+> **Data sources (2 social sources configured per exchange, from your allowed list)**
 >
 > | Exchange | Source | Apify actor |
 > |---|---|---|
@@ -24,6 +24,14 @@
 > | HKEX | Telegram channels | `lofomachines~telegram-keyword-search-scraper` |
 > | KRX | Naver 종목토론실 | `hgservices~naver-stock-discussion-scraper` |
 > | KRX | Telegram channels | `lofomachines~telegram-keyword-search-scraper` |
+>
+> **Per-ticker coverage, stated plainly:** both sources are configured per
+> exchange, but only **13 of the 20 (ticker, source) pairs actually returned
+> posts**. Naver delivered Samsung (005930) only and LIHKG 2 of the 5 HK tickers,
+> so **7 of the 10 tickers are Telegram-only** and their sentiment comparison is
+> single-source, not cross-source. Per-ticker counts live in
+> `data/processed/source_coverage.csv`; `make coverage` re-checks them and exits
+> non-zero if any configured source returned zero posts.
 >
 > News: Exa (`category=news`, 10-day filter, 6 articles per ticker, each with a
 > one-sentence summary). Prices: yfinance hourly + daily.
